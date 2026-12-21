@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 experiments.db
 .pytest_cache/
+.deploy_key
+.deploy_key.pub
+.ssh_known_hosts
