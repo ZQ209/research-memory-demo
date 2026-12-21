@@ -26,6 +26,24 @@ $env:PUBLIC_DEMO="1"
 仓库包含 `render.yaml`，可在 Render 中通过 Blueprint 部署。免费方案使用临时磁盘，
 重新部署或实例重启后会恢复为三条示例记录；这适合早期公开演示，不适合保存真实用户数据。
 
+## GitHub Pages 静态演示
+
+`docs/` 目录包含无需服务器的只读演示站，搜索算法在浏览器本地运行。
+
+在 GitHub 仓库打开 `Settings → Pages`，将发布来源设置为：
+
+```text
+Deploy from a branch
+Branch: main
+Folder: /docs
+```
+
+保存后，公开地址通常为：
+
+```text
+https://zq209.github.io/research-memory-demo/
+```
+
 ## 数据与隐私
 
 - 演示站只包含用于展示的示例实验；

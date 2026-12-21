@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="实验记忆库公开演示：检索实验问题、证据、失败原因、结论和关联论文。"
+    >
+    <title>实验记忆库 · 公开演示</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="page">
+      <nav class="top-nav">
+        <a class="brand" href="#">实验记忆库 <span>DEMO</span></a>
+        <div class="nav-links">
+          <a href="#records">实验记录</a>
+          <a href="#search">全文搜索</a>
+          <a
+            href="https://github.com/ZQ209/research-memory-demo/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+          >反馈建议</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <p class="eyebrow">RESEARCH MEMORY · PUBLIC DEMO</p>
+        <h1>实验记忆库</h1>
+        <p class="subtitle">
+          把实验问题、结果证据、失败原因和论文放在一起。搜一个问题，
+          直接定位到当时的记录。
+        </p>
+        <div class="demo-note">
+          当前为只读演示，使用三个已完成的小项目作为示例。
+        </div>
+      </header>
+
+      <section id="search" class="search-section">
+        <form class="search-box" id="search-form">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="例如：哪些项目生产力价值低，为什么停止"
+            autocomplete="off"
+          >
+          <button type="submit">搜索</button>
+        </form>
+        <div class="search-meta">
+          <span>3 条示例记录</span>
+          <span id="result-summary">显示全部记录</span>
+        </div>
+      </section>
+
+      <section id="search-results" class="search-results" hidden></section>
+
+      <section id="records" class="records-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">EXAMPLE RECORDS</p>
+            <h2>示例实验</h2>
+          </div>
+          <span class="section-note">点击论文按钮可直接打开原文或文档</span>
+        </div>
+        <div id="record-list"></div>
+      </section>
+
+      <footer>
+        <p>
+          这是早期原型。欢迎在
+          <a
+            href="https://github.com/ZQ209/research-memory-demo/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub Issues</a>
+          告诉我们：这个问题在科研中是否真实存在？
+        </p>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
