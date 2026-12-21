@@ -12,3 +12,5 @@ services:
         value: "3.12.8"
       - key: FLASK_DEBUG
         value: "0"
+      - key: FEEDBACK_URL
+        value: "https://github.com/ZQ209/research-memory-demo/issues/new"
