@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>全文搜索 · 实验记忆库</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <nav class="top-nav">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+          实验记忆库 <span>DEMO</span>
+        </a>
+        <div class="nav-links">
+          <a href="{{ url_for('dashboard') }}">实验记录</a>
+          <a class="active" href="{{ url_for('search') }}">全文搜索</a>
+          {% if not public_demo %}
+            <a href="{{ url_for('quick_add') }}">快速导入</a>
+          {% endif %}
+        </div>
+      </nav>
+
+      <header class="search-hero">
+        <p class="eyebrow">SEARCH EXPERIMENT MEMORY</p>
+        <h1>找回实验证据</h1>
+        <p class="subtitle">搜索问题、结果、失败原因、价值判断和参考文献。</p>
+      </header>
+
+      <form class="search-box" action="{{ url_for('search') }}" method="get">
+        <input
+          name="q"
+          type="search"
+          value="{{ query }}"
+          placeholder="例如：哪些项目生产力价值低，为什么停止"
+          aria-label="搜索实验记录"
+          autofocus
+        >
+        <button type="submit">搜索</button>
+      </form>
+
+      <div class="search-meta">
+        <span>{{ record_count }} 条实验记录</span>
+        <span>{{ chunk_count }} 个可搜索片段</span>
+        {% if query %}<span>找到 {{ results|length }} 条结果</span>{% endif %}
+      </div>
+
+      {% if query %}
+        <section class="search-results">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MATCHED EVIDENCE</p>
+              <h2>“{{ query }}”</h2>
+            </div>
+          </div>
+
+          {% for item in results %}
+            <article class="search-result">
+              <div class="result-kicker">
+                <span>结果 {{ item.rank }}</span>
+                <span>{{ item.category or "未分类" }}</span>
+                <span>相关度 {{ "%.3f"|format(item.score) }}</span>
+              </div>
+              <h3>{{ item.title }}</h3>
+              <h4>{{ item.section }}</h4>
+              <p>{{ item.preview }}</p>
+              <a href="{{ url_for('experiment_detail', experiment_id=item.record_id) }}">
+                查看完整实验记录 →
+              </a>
+            </article>
+          {% else %}
+            <div class="empty-state">没有找到相关记录，换一个更具体的问题或关键词。</div>
+          {% endfor %}
+        </section>
+      {% else %}
+        <section class="search-hints">
+          <article>
+            <span>01</span>
+            <h3>按问题搜索</h3>
+            <p>“哪些实验没有继续？”不需要记住项目名，也不需要翻目录。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>定位证据小节</h3>
+            <p>结果直接指向“不满意之处”“生产力与现实价值”等具体部分。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>回到原始记录</h3>
+            <p>每条搜索都保留来源，未来再由 AI 做跨实验关联与矛盾发现。</p>
+          </article>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

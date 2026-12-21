@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ experiment["name"] }} · 实验记忆库</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page form-page">
+      <nav class="top-nav">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+          实验记忆库 <span>DEMO</span>
+        </a>
+        <div class="nav-links">
+          <a class="active" href="{{ url_for('dashboard') }}">实验记录</a>
+          <a href="{{ url_for('search') }}">全文搜索</a>
+          {% if not public_demo %}
+            <a href="{{ url_for('quick_add') }}">快速导入</a>
+          {% endif %}
+        </div>
+      </nav>
+
+      <a class="back-link" href="{{ url_for('dashboard') }}">← 返回实验记录</a>
+
+      <header class="detail-header">
+        <div class="card-topline">
+          <span class="status status-{{ experiment['status'] }}">{{ experiment["status"] }}</span>
+          <span class="score">{{ "%.2f"|format(experiment["interest"]) }} / 10</span>
+        </div>
+        <h1>{{ experiment["name"] }}</h1>
+        <p class="category">{{ experiment["category"] or "未分类" }}</p>
+        <p class="detail-meta">
+          投入约 {{ "%.1f"|format(experiment["hours"]) }} 小时 ·
+          最近更新 {{ experiment["updated_at"] }}
+        </p>
+        {% if not public_demo %}
+          <a class="button primary" href="{{ url_for('edit_experiment', experiment_id=experiment['id']) }}">
+            更新记录
+          </a>
+        {% endif %}
+      </header>
+
+      <section class="detail-grid">
+        <article>
+          <span>想验证的问题</span>
+          <p>{{ experiment["question"] or "暂未记录" }}</p>
+        </article>
+        <article>
+          <span>结果与证据</span>
+          <p>{{ experiment["evidence"] or "暂未记录" }}</p>
+        </article>
+        <article>
+          <span>喜欢的部分</span>
+          <p>{{ experiment["liked"] or "暂未记录" }}</p>
+        </article>
+        <article>
+          <span>怀疑与不足</span>
+          <p>{{ experiment["disliked"] or "暂未记录" }}</p>
+        </article>
+        <article class="wide">
+          <span>生产力与现实价值</span>
+          <p>{{ experiment["productivity"] or "暂未记录" }}</p>
+        </article>
+        <article class="wide">
+          <span>下一步决定</span>
+          <p>{{ experiment["next_action"] or "暂未记录" }}</p>
+        </article>
+      </section>
+
+      {% if papers %}
+        <section class="detail-papers">
+          <p class="eyebrow">CONNECTED PAPERS</p>
+          <h2>关联论文与资料</h2>
+          <div class="paper-links">
+            <div>
+              {% for paper in papers %}
+                <a href="{{ paper['url'] }}" target="_blank" rel="noopener noreferrer">
+                  {{ paper["title"] }} ↗
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

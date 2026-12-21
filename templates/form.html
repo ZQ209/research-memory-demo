@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ heading }} · 实验记忆库</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page form-page">
+      <nav class="top-nav">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+          实验记忆库 <span>DEMO</span>
+        </a>
+        <div class="nav-links">
+          <a href="{{ url_for('dashboard') }}">实验记录</a>
+          <a href="{{ url_for('search') }}">全文搜索</a>
+          {% if not public_demo %}
+            <a href="{{ url_for('quick_add') }}">快速导入</a>
+          {% endif %}
+        </div>
+      </nav>
+      <a class="back-link" href="{{ url_for('dashboard') }}">← 返回实验记录</a>
+
+      <header class="form-header">
+        <p class="eyebrow">EXPERIMENT RECORD</p>
+        <h1>{{ heading }}</h1>
+        <p class="subtitle">记录事实和感受，不用“感觉还行”代替判断。</p>
+      </header>
+
+      <form class="record-form" method="post">
+        <section class="form-section">
+          <h2>基本信息</h2>
+          <div class="field-grid two-columns">
+            <label>
+              <span>项目名称 *</span>
+              <input
+                name="name"
+                required
+                value="{{ request.form.get('name', experiment['name'] if experiment else '') }}"
+              >
+            </label>
+            <label>
+              <span>方向 / 类别</span>
+              <input
+                name="category"
+                value="{{ request.form.get('category', experiment['category'] if experiment else '') }}"
+              >
+            </label>
+            <label>
+              <span>当前状态</span>
+              <select name="status">
+                {% set current_status = request.form.get('status', experiment['status'] if experiment else '候选') %}
+                {% for status in statuses %}
+                  <option value="{{ status }}" {% if status == current_status %}selected{% endif %}>
+                    {{ status }}
+                  </option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>
+              <span>兴趣评分（0—10）</span>
+              <input
+                name="interest"
+                type="number"
+                min="0"
+                max="10"
+                step="0.01"
+                value="{{ request.form.get('interest', experiment['interest'] if experiment else '') }}"
+              >
+            </label>
+            <label>
+              <span>实际投入时间（小时）</span>
+              <input
+                name="hours"
+                type="number"
+                min="0"
+                step="0.1"
+                value="{{ request.form.get('hours', experiment['hours'] if experiment else '') }}"
+              >
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>本次实验</h2>
+          <label>
+            <span>想验证的问题</span>
+            <textarea name="question" rows="3">{{ request.form.get('question', experiment['question'] if experiment else '') }}</textarea>
+          </label>
+          <label>
+            <span>做成了什么 / 结果证据</span>
+            <textarea name="evidence" rows="4">{{ request.form.get('evidence', experiment['evidence'] if experiment else '') }}</textarea>
+          </label>
+        </section>
+
+        <section class="form-section">
+          <h2>兴趣与价值判断</h2>
+          <div class="field-grid two-columns">
+            <label>
+              <span>我喜欢什么</span>
+              <textarea name="liked" rows="4">{{ request.form.get('liked', experiment['liked'] if experiment else '') }}</textarea>
+            </label>
+            <label>
+              <span>我不喜欢或怀疑什么</span>
+              <textarea name="disliked" rows="4">{{ request.form.get('disliked', experiment['disliked'] if experiment else '') }}</textarea>
+            </label>
+          </div>
+          <label>
+            <span>生产力和现实价值</span>
+            <textarea name="productivity" rows="4">{{ request.form.get('productivity', experiment['productivity'] if experiment else '') }}</textarea>
+          </label>
+          <label>
+            <span>关联论文与资料</span>
+            <textarea
+              name="papers_text"
+              rows="5"
+              placeholder="每行一条：标题 | 网址 / arXiv / DOI&#10;Attention Is All You Need | https://arxiv.org/abs/1706.03762&#10;nanoGPT | https://github.com/karpathy/nanoGPT"
+            >{{ request.form.get('papers_text', paper_links_text) }}</textarea>
+            <small class="field-help">
+              支持完整网址、arXiv 编号和 DOI。保存后会变成可直接点击的论文入口。
+            </small>
+          </label>
+          <label>
+            <span>下一步行动或去留决定</span>
+            <textarea name="next_action" rows="3">{{ request.form.get('next_action', experiment['next_action'] if experiment else '') }}</textarea>
+          </label>
+        </section>
+
+        <div class="form-actions">
+          <a class="button secondary" href="{{ url_for('dashboard') }}">取消</a>
+          <button class="button primary" type="submit">{{ submit_label }}</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
